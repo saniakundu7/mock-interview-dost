@@ -79,22 +79,8 @@
               <p>Choose a job role for your practice interview.</p>
               <label class="field">
                 <span>Job role</span>
-                <select id="role-select">
-                  <option value="Software Engineer">Software Engineer</option>
-                  <option value="Product Manager">Product Manager</option>
-                  <option value="Data Scientist">Data Scientist</option>
-                  <option value="UX Designer">UX Designer</option>
-                  <option value="Marketing Manager">Marketing Manager</option>
-                  <option value="Sales Executive">Sales Executive</option>
-                  <option value="Custom">Custom role</option>
-                </select>
+                <input type="text" id="role-input" placeholder="e.g. Software Engineer" />
               </label>
-              <div id="custom-role-wrapper" style="display:none;">
-                <label class="field">
-                  <span>Enter your role</span>
-                  <input type="text" id="custom-role-input" placeholder="e.g. DevOps Engineer" />
-                </label>
-              </div>
               <button class="btn btn-primary" id="start-btn">Start Interview</button>
             </div>
           </div>

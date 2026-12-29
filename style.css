@@ -516,6 +516,7 @@ body {
   font-size: 0.9375rem;
   line-height: 1.55;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   animation: fadeIn 0.35s ease both;
 }
 
@@ -873,7 +874,7 @@ body {
   }
   .welcome {
     padding: 1rem env(safe-area-inset-left, 1rem) 0.5rem env(safe-area-inset-right, 1rem);
-    justify-content: flex-start;
+    justify-content: center;
     padding-top: 0;
   }
   .mode-cards {
