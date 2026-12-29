@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dost AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Mobile top menu -->
+    <nav class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav-scroll">
+        <button class="nav-btn" data-mode="general" aria-label="General Chat"><span class="icon">💬</span><span class="label">General Chat</span></button>
+        <button class="nav-btn" data-mode="write" aria-label="Write Message / Email"><span class="icon">✍️</span><span class="label">Write Message</span></button>
+        <button class="nav-btn" data-mode="plan" aria-label="Plan My Day"><span class="icon">📅</span><span class="label">Plan My Day</span></button>
+        <button class="nav-btn" data-mode="interview" aria-label="Mock Interview"><span class="icon">💼</span><span class="label">Mock Interview</span></button>
+      </div>
+    </nav>
+
+    <!-- Desktop sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">Dost AI</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item" data-mode="general" aria-label="General Chat"><span class="icon">💬</span><span class="label">General Chat</span></button>
+        <button class="nav-item" data-mode="write" aria-label="Write Message / Email"><span class="icon">✍️</span><span class="label">Write Message</span></button>
+        <button class="nav-item" data-mode="plan" aria-label="Plan My Day"><span class="icon">📅</span><span class="label">Plan My Day</span></button>
+        <button class="nav-item" data-mode="interview" aria-label="Mock Interview"><span class="icon">💼</span><span class="label">Mock Interview</span></button>
+      </nav>
+      <button class="btn-new-chat" id="new-chat-sidebar">New Chat</button>
+    </aside>
+
+    <div class="app-body">
+      <header class="app-header" id="app-header">
+        <button class="btn-menu" id="menu-btn" aria-label="Toggle menu">☰</button>
+        <div class="app-title">Dost AI</div>
+        <div class="header-actions">
+          <select id="language-select">
+            <option value="english">English</option>
+            <option value="hinglish">Hinglish</option>
+          </select>
+          <button class="btn-new-chat" id="new-chat-header">New Chat</button>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <!-- Welcome screen -->
+        <section class="screen welcome active" id="welcome-screen">
+          <div class="welcome-wrap">
+            <h1>Welcome to Dost AI</h1>
+            <p>Your friendly daily task helper — chat, write, plan, or practice interviews.</p>
+            <div class="mode-cards">
+              <button class="mode-card active" data-mode="general">
+                <div class="card-icon">💬</div>
+                <div class="card-title">General Chat</div>
+                <div class="card-desc">Ask anything, get helpful answers.</div>
+              </button>
+              <button class="mode-card" data-mode="write">
+                <div class="card-icon">✍️</div>
+                <div class="card-title">Write Message</div>
+                <div class="card-desc">Draft emails and messages with ease.</div>
+              </button>
+              <button class="mode-card" data-mode="plan">
+                <div class="card-icon">📅</div>
+                <div class="card-title">Plan My Day</div>
+                <div class="card-desc">Get a structured daily plan.</div>
+              </button>
+              <button class="mode-card" data-mode="interview">
+                <div class="card-icon">💼</div>
+                <div class="card-title">Mock Interview</div>
+                <div class="card-desc">Practice with feedback, one question at a time.</div>
+              </button>
+            </div>
+
+            <!-- Role picker (interview only) -->
+            <div id="role-picker" class="role-picker" style="display:none;">
+              <button class="btn-menu" id="back-to-cards" aria-label="Back">←</button>
+              <h2>Mock Interview</h2>
+              <p>Choose a job role for your practice interview.</p>
+              <label class="field">
+                <span>Job role</span>
+                <select id="role-select">
+                  <option value="Software Engineer">Software Engineer</option>
+                  <option value="Product Manager">Product Manager</option>
+                  <option value="Data Scientist">Data Scientist</option>
+                  <option value="UX Designer">UX Designer</option>
+                  <option value="Marketing Manager">Marketing Manager</option>
+                  <option value="Sales Executive">Sales Executive</option>
+                  <option value="Custom">Custom role</option>
+                </select>
+              </label>
+              <div id="custom-role-wrapper" style="display:none;">
+                <label class="field">
+                  <span>Enter your role</span>
+                  <input type="text" id="custom-role-input" placeholder="e.g. DevOps Engineer" />
+                </label>
+              </div>
+              <button class="btn btn-primary" id="start-btn">Start Interview</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chat screen -->
+        <section class="screen chat hidden" id="chat-screen">
+          <div class="chat-container">
+            <div class="chat-header-bar">
+              <div class="chat-meta">
+                <span class="chip mode-chip" id="mode-chip"></span>
+                <span class="chip role-chip" id="role-chip" style="display:none;"></span>
+              </div>
+            </div>
+            <div class="messages-wrap">
+              <div class="messages" id="chat"></div>
+              <div class="typing-indicator" id="typing" style="display:none;">
+                <div class="avatar avatar-bot"></div>
+                <div class="typing-bubbles">
+                  <div class="typing-bubble"></div>
+                  <div class="typing-bubble"></div>
+                  <div class="typing-bubble"></div>
+                </div>
+              </div>
+            </div>
+            <div class="suggested-chips" id="suggested-chips"></div>
+            <div class="input-bar">
+              <form id="answer-form">
+                <textarea id="answer-input" rows="1" placeholder="Type a message..." required></textarea>
+                <button type="submit" id="send-btn" class="btn-send">↑</button>
+              </form>
+            </div>
+            <div id="status"></div>
+          </div>
+        </section>
+
+        <!-- End screen -->
+        <section class="screen end hidden" id="end-screen">
+          <div class="end-card">
+            <h2>Interview Complete</h2>
+            <p id="end-message">Great job practicing!</p>
+            <button class="btn btn-primary" id="restart-end-btn">Start Again</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
