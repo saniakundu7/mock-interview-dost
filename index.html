@@ -44,45 +44,45 @@
       </header>
 
       <main class="main" id="main">
-        <!-- Welcome screen -->
+        <!-- Welcome / Home screen -->
         <section class="screen welcome active" id="welcome-screen">
-          <div class="welcome-wrap">
-            <h1>Welcome to Dost AI</h1>
-            <p>Your friendly daily task helper — chat, write, plan, or practice interviews.</p>
-            <div class="mode-cards">
-              <button class="mode-card active" data-mode="general">
-                <div class="card-icon">💬</div>
-                <div class="card-title">General Chat</div>
-                <div class="card-desc">Ask anything, get helpful answers.</div>
+          <div class="home-screen">
+            <div class="home-logo">Dost AI</div>
+            <h1 class="home-heading">Namaste! Aaj kis kaam mein madad karun?</h1>
+            <form id="home-form" class="home-form">
+              <textarea id="home-input" rows="1" placeholder="Type a message..."></textarea>
+              <button type="submit" id="home-send" class="btn-home-send">↑</button>
+            </form>
+            <div class="home-examples">
+              <button class="example-task" data-mode="general" data-text="Ye topic aasaan bhasha mein samjhao">
+                <span class="example-icon">💡</span>
+                <span class="example-text">Ye topic aasaan bhasha mein samjhao</span>
               </button>
-              <button class="mode-card" data-mode="write">
-                <div class="card-icon">✍️</div>
-                <div class="card-title">Write Message</div>
-                <div class="card-desc">Draft emails and messages with ease.</div>
+              <button class="example-task" data-mode="write" data-text="Leave email likho">
+                <span class="example-icon">✍️</span>
+                <span class="example-text">Leave email likho</span>
               </button>
-              <button class="mode-card" data-mode="plan">
-                <div class="card-icon">📅</div>
-                <div class="card-title">Plan My Day</div>
-                <div class="card-desc">Get a structured daily plan.</div>
+              <button class="example-task" data-mode="plan" data-text="Aaj ka study plan banao">
+                <span class="example-icon">📅</span>
+                <span class="example-text">Aaj ka study plan banao</span>
               </button>
-              <button class="mode-card" data-mode="interview">
-                <div class="card-icon">💼</div>
-                <div class="card-title">Mock Interview</div>
-                <div class="card-desc">Practice with feedback, one question at a time.</div>
+              <button class="example-task" data-mode="interview" data-text="Interview ki practice karao">
+                <span class="example-icon">💼</span>
+                <span class="example-text">Interview ki practice karao</span>
               </button>
             </div>
+          </div>
 
-            <!-- Role picker (interview only) -->
-            <div id="role-picker" class="role-picker" style="display:none;">
-              <button class="btn-menu" id="back-to-cards" aria-label="Back">←</button>
-              <h2>Mock Interview</h2>
-              <p>Choose a job role for your practice interview.</p>
-              <label class="field">
-                <span>Job role</span>
-                <input type="text" id="role-input" placeholder="e.g. Software Engineer" />
-              </label>
-              <button class="btn btn-primary" id="start-btn">Start Interview</button>
-            </div>
+          <!-- Role picker (interview only) -->
+          <div id="role-picker" class="role-picker" style="display:none;">
+            <button class="btn-menu" id="back-to-cards" aria-label="Back">←</button>
+            <h2>Mock Interview</h2>
+            <p>Choose a job role for your practice interview.</p>
+            <label class="field">
+              <span>Job role</span>
+              <input type="text" id="role-input" placeholder="e.g. Software Engineer" />
+            </label>
+            <button class="btn btn-primary" id="start-btn">Start Interview</button>
           </div>
         </section>
 

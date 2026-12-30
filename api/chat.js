@@ -36,7 +36,7 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           model,
           messages,
-          temperature: 0.6,
+          temperature: 0.2,
           max_completion_tokens: 1500,
           reasoning_effort: 'low',
           include_reasoning: false,

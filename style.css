@@ -293,95 +293,154 @@ body {
   display: none;
 }
 
-/* ---------- Welcome screen ---------- */
+/* ---------- Welcome / Home screen ---------- */
 .welcome {
-  padding: 2rem env(safe-area-inset-left, 1rem) 1rem env(safe-area-inset-right, 1rem);
+  padding: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   flex: 1;
   min-height: 0;
+  position: relative;
+  overflow: hidden;
 }
 
-.welcome-wrap {
-  max-width: 720px;
-  width: 100%;
+.welcome::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -40%;
+  width: 180%;
+  height: 180%;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(139, 92, 246, 0.16), transparent 45%),
+    radial-gradient(circle at 75% 70%, rgba(59, 130, 246, 0.14), transparent 45%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-screen {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.welcome-text {
   text-align: center;
-  margin-bottom: 1.75rem;
+  width: 100%;
+  max-width: 640px;
+  padding: 2rem env(safe-area-inset-left, 1rem) 2rem env(safe-area-inset-right, 1rem);
 }
 
-.welcome-text h1 {
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-  letter-spacing: -0.03em;
+.home-logo {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
   background: var(--accent);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  margin-bottom: 0.5rem;
 }
 
-.welcome-text p {
-  color: var(--muted);
-  font-size: 1rem;
-  margin-bottom: 0;
+.home-heading {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.02em;
 }
 
-.mode-cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+.home-form {
   width: 100%;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+  position: relative;
 }
 
-.mode-card {
+#home-input {
+  width: 100%;
+  min-height: 64px;
+  max-height: 160px;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-elev);
+  color: var(--text);
+  font-size: 1.0625rem;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+}
+#home-input:focus {
+  border-color: var(--accent-start);
+}
+
+.btn-home-send {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.625rem;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.btn-home-send:hover:not(:disabled) { opacity: 0.9; }
+
+.home-examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.example-task {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.625rem;
-  padding: 1.25rem 1.25rem;
+  padding: 1.125rem 0.875rem;
   border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--surface-elev);
   color: var(--text);
   cursor: pointer;
   transition: all 0.25s;
-  text-align: left;
+  text-align: center;
 }
-.mode-card:hover {
+.example-task:hover {
   border-color: var(--accent-start);
   background: rgba(255, 255, 255, 0.03);
   transform: translateY(-2px);
   box-shadow: var(--shadow);
 }
-.mode-card:active {
+.example-task:active {
   transform: translateY(0);
 }
-.mode-card.active {
-  border-color: var(--accent-start);
-  background: rgba(139, 92, 246, 0.1);
-  box-shadow: 0 0 0 1px var(--accent-start);
+.example-icon {
+  font-size: 1.75rem;
 }
-.mode-card .card-icon {
-  font-size: 2rem;
-  margin-bottom: 0.125rem;
+.example-text {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
-.mode-card .card-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
-}
-.mode-card .card-desc {
-  font-size: 0.875rem;
-  color: var(--muted);
+
+/* Desktop tweaks */
+@media (min-width: 768px) {
+  .home-examples {
+    gap: 1rem;
+  }
+  .welcome {
+    padding-top: 0;
+  }
 }
 
 /* Role picker */
@@ -813,16 +872,13 @@ body {
     justify-content: center;
     padding-top: 0;
   }
-  .welcome-wrap {
-    max-width: 720px;
+  .home-screen {
+    max-width: 640px;
     width: 100%;
     align-items: center;
   }
-  .welcome-text {
-    text-align: center;
-  }
-  .mode-cards {
-    grid-template-columns: repeat(2, 1fr);
+  .home-examples {
+    grid-template-columns: 1fr 1fr;
     gap: 1rem;
     margin-bottom: 2rem;
   }
@@ -877,8 +933,8 @@ body {
     justify-content: center;
     padding-top: 0;
   }
-  .mode-cards {
-    grid-template-columns: 1fr;
+  .home-examples {
+    grid-template-columns: 1fr 1fr;
   }
   .messages-wrap {
     padding-left: 0.75rem;
