@@ -29,6 +29,7 @@ const restartEndBtn = document.getElementById('restart-end-btn');
 const menuBtn = document.getElementById('menu-btn');
 const sidebar = document.getElementById('sidebar');
 const mobileNav = document.getElementById('mobile-nav');
+const sidebarOverlay = document.getElementById('sidebar-overlay');
 const modeChip = document.getElementById('mode-chip');
 const roleChip = document.getElementById('role-chip');
 const endMessage = document.getElementById('end-message');
@@ -40,6 +41,55 @@ let role = '';
 let messages = [];
 let questionCount = 0;
 let abortController;
+
+function storageKey() {
+  return mode ? `dostai_chat_${mode}` : null;
+}
+
+function loadMessages() {
+  if (!mode) return [];
+  try {
+    const raw = localStorage.getItem(`dostai_chat_${mode}`);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveMessages() {
+  if (!mode) return;
+  try {
+    localStorage.setItem(`dostai_chat_${mode}`, JSON.stringify(messages));
+  } catch {}
+}
+
+function saveRole() {
+  if (!mode) return;
+  try {
+    localStorage.setItem(`dostai_role_${mode}`, role);
+  } catch {}
+}
+
+function loadRole() {
+  if (!mode) return '';
+  try {
+    return localStorage.getItem(`dostai_role_${mode}`) || '';
+  } catch {
+    return '';
+  }
+}
+
+function clearCurrentMode() {
+  if (!mode) return;
+  localStorage.removeItem(`dostai_chat_${mode}`);
+  localStorage.removeItem(`dostai_role_${mode}`);
+}
+
+function closeMobileMenu() {
+  if (!sidebar) return;
+  sidebar.classList.remove('open');
+  if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+}
 
 const MODE_LABELS = {
   general: 'General Chat',
@@ -78,6 +128,7 @@ function selectMode(m) {
   mode = m;
   language = languageSelect.value;
   role = '';
+  closeMobileMenu();
   setActiveModeUI(m);
   modeChip.textContent = MODE_LABELS[m] || m;
   roleChip.textContent = role;
@@ -111,6 +162,7 @@ languageSelect.addEventListener('change', () => {
 
 homeForm.addEventListener('submit', (e) => {
   e.preventDefault();
+  closeMobileMenu();
   const text = homeInput.value.trim();
   if (!text) return;
   mode = 'general';
@@ -124,6 +176,7 @@ exampleTasks.forEach((task) => {
   task.addEventListener('click', () => {
     const m = task.dataset.mode;
     const text = task.dataset.text;
+    closeMobileMenu();
     mode = m;
     language = languageSelect.value;
     role = '';
@@ -159,6 +212,7 @@ startBtn.addEventListener('click', () => {
       return;
     }
     roleChip.textContent = role;
+    saveRole();
   }
   goToChat();
 });
@@ -198,6 +252,7 @@ function resetToWelcome() {
   welcomeScreen.classList.remove('hidden');
   welcomeScreen.classList.add('active');
   showRolePicker(false);
+  clearCurrentMode();
   mode = '';
   role = '';
   language = languageSelect.value;
@@ -216,8 +271,11 @@ newChatHeader.addEventListener('click', resetToWelcome);
 restartEndBtn.addEventListener('click', resetToWelcome);
 
 menuBtn.addEventListener('click', () => {
-  sidebar.classList.toggle('open');
+  const isOpen = sidebar.classList.toggle('open');
+  sidebarOverlay.classList.toggle('active', isOpen);
 });
+
+sidebarOverlay.addEventListener('click', closeMobileMenu);
 
 function localGreeting() {
   const lang = language === 'english' ? 'english' : 'hinglish';
@@ -305,7 +363,20 @@ async function start() {
   chat.innerHTML = '';
   status.textContent = '';
 
-  appendMessage('bot', localGreeting());
+  const saved = loadMessages();
+  saved.forEach((m) => {
+    messages.push(m);
+    appendMessage(m.role === 'assistant' ? 'bot' : 'user', m.content, { save: false });
+  });
+  questionCount = messages.filter((m) => m.role === 'user').length;
+
+  role = loadRole();
+  roleChip.textContent = role;
+  roleChip.style.display = mode === 'interview' ? 'inline-block' : 'none';
+
+  if (saved.length === 0) {
+    appendMessage('bot', localGreeting());
+  }
 }
 
 async function handleAnswer(e) {
@@ -403,7 +474,7 @@ function renderMarkdown(text) {
   return escaped.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
 }
 
-function appendMessage(sender, text) {
+function appendMessage(sender, text, { save = true } = {}) {
   const row = document.createElement('div');
   row.className = `msg-row ${sender}`;
 
@@ -437,6 +508,8 @@ function appendMessage(sender, text) {
   chat.appendChild(row);
 
   chat.scrollTop = chat.scrollHeight;
+
+  if (save) saveMessages();
 }
 
 function setSending(sending) {
@@ -456,4 +529,30 @@ answerForm.addEventListener('submit', handleAnswer);
 answerInput.addEventListener('input', () => {
   answerInput.style.height = 'auto';
   answerInput.style.height = Math.min(answerInput.scrollHeight, 140) + 'px';
+});
+
+// Enter to send (Shift+Enter for newline)
+function setupEnterSend(input, form) {
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      form.dispatchEvent(new Event('submit', { cancelable: true }));
+    }
+  });
+}
+setupEnterSend(answerInput, answerForm);
+setupEnterSend(homeInput, homeForm);
+
+// Keep input visible when keyboard opens (mobile)
+answerInput.addEventListener('focus', () => {
+  document.documentElement.classList.add('keyboard-open');
+});
+answerInput.addEventListener('blur', () => {
+  document.documentElement.classList.remove('keyboard-open');
+});
+homeInput.addEventListener('focus', () => {
+  document.documentElement.classList.add('keyboard-open');
+});
+homeInput.addEventListener('blur', () => {
+  document.documentElement.classList.remove('keyboard-open');
 });
