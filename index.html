@@ -8,16 +8,6 @@
 </head>
 <body>
   <div class="app">
-    <!-- Mobile top menu -->
-    <nav class="mobile-nav" id="mobile-nav">
-      <div class="mobile-nav-scroll">
-        <button class="nav-btn" data-mode="general" aria-label="General Chat"><span class="icon">💬</span><span class="label">General Chat</span></button>
-        <button class="nav-btn" data-mode="write" aria-label="Write Message / Email"><span class="icon">✍️</span><span class="label">Write Message</span></button>
-        <button class="nav-btn" data-mode="plan" aria-label="Plan My Day"><span class="icon">📅</span><span class="label">Plan My Day</span></button>
-        <button class="nav-btn" data-mode="interview" aria-label="Mock Interview"><span class="icon">💼</span><span class="label">Mock Interview</span></button>
-      </div>
-    </nav>
-
     <!-- Desktop sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">Dost AI</div>
@@ -41,7 +31,7 @@
             <option value="english">English</option>
             <option value="hinglish">Hinglish</option>
           </select>
-          <button class="btn-new-chat" id="new-chat-header">New Chat</button>
+          <button class="btn-theme" id="theme-btn" aria-label="Toggle dark/light theme" title="Toggle theme">☀️</button>
         </div>
       </header>
 
@@ -56,22 +46,9 @@
               <button type="submit" id="home-send" class="btn-home-send">↑</button>
             </form>
             <div class="home-examples">
-              <button class="example-task" data-mode="general" data-text="Ye topic aasaan bhasha mein samjhao">
-                <span class="example-icon">💡</span>
-                <span class="example-text">Ye topic aasaan bhasha mein samjhao</span>
-              </button>
-              <button class="example-task" data-mode="write" data-text="Leave email likho">
-                <span class="example-icon">✍️</span>
-                <span class="example-text">Leave email likho</span>
-              </button>
-              <button class="example-task" data-mode="plan" data-text="Aaj ka study plan banao">
-                <span class="example-icon">📅</span>
-                <span class="example-text">Aaj ka study plan banao</span>
-              </button>
-              <button class="example-task" data-mode="interview" data-text="Interview ki practice karao">
-                <span class="example-icon">💼</span>
-                <span class="example-text">Interview ki practice karao</span>
-              </button>
+              <button class="example-chip" data-mode="general" data-text="Photosynthesis aasaan mein samjhao">Photosynthesis aasaan mein samjhao</button>
+              <button class="example-chip" data-mode="write" data-text="Boss ko leave message">Boss ko leave message</button>
+              <button class="example-chip" data-mode="plan" data-text="Kal ka 2 ghante ka padhai plan">Kal ka 2 ghante ka padhai plan</button>
             </div>
           </div>
 

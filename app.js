@@ -5,9 +5,8 @@ const homeScreen = document.querySelector('.home-screen');
 const homeForm = document.getElementById('home-form');
 const homeInput = document.getElementById('home-input');
 const homeSend = document.getElementById('home-send');
-const exampleTasks = document.querySelectorAll('.example-task');
+const exampleChips = document.querySelectorAll('.example-chip');
 
-const navBtns = document.querySelectorAll('.nav-btn[data-mode]');
 const sidebarItems = document.querySelectorAll('.nav-item[data-mode]');
 const backToCardsBtn = document.getElementById('back-to-cards');
 const rolePicker = document.getElementById('role-picker');
@@ -24,16 +23,15 @@ const answerForm = document.getElementById('answer-form');
 const answerInput = document.getElementById('answer-input');
 const sendBtn = document.getElementById('send-btn');
 const newChatSidebar = document.getElementById('new-chat-sidebar');
-const newChatHeader = document.getElementById('new-chat-header');
 const restartEndBtn = document.getElementById('restart-end-btn');
 const menuBtn = document.getElementById('menu-btn');
 const sidebar = document.getElementById('sidebar');
-const mobileNav = document.getElementById('mobile-nav');
 const sidebarOverlay = document.getElementById('sidebar-overlay');
 const modeChip = document.getElementById('mode-chip');
 const roleChip = document.getElementById('role-chip');
 const endMessage = document.getElementById('end-message');
 const status = document.getElementById('status');
+const themeBtn = document.getElementById('theme-btn');
 
 let mode = '';
 let language = '';
@@ -91,6 +89,24 @@ function closeMobileMenu() {
   if (sidebarOverlay) sidebarOverlay.classList.remove('active');
 }
 
+function applyTheme(theme) {
+  if (theme === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    themeBtn.textContent = '🌙';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    themeBtn.textContent = '☀️';
+  }
+  localStorage.setItem('dostai_theme', theme);
+}
+
+applyTheme(localStorage.getItem('dostai_theme') || 'dark');
+
+themeBtn.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'light' ? 'dark' : 'light');
+});
+
 const MODE_LABELS = {
   general: 'General Chat',
   write: 'Write Message / Email',
@@ -108,9 +124,6 @@ const MODE_CHIPS = {
 function setActiveModeUI(selectedMode) {
   sidebarItems.forEach((item) => {
     item.classList.toggle('active', item.dataset.mode === selectedMode);
-  });
-  navBtns.forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.mode === selectedMode);
   });
 }
 
@@ -141,12 +154,6 @@ function selectMode(m) {
   }
 }
 
-navBtns.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    selectMode(btn.dataset.mode);
-  });
-});
-
 sidebarItems.forEach((item) => {
   item.addEventListener('click', () => {
     selectMode(item.dataset.mode);
@@ -172,10 +179,10 @@ homeForm.addEventListener('submit', (e) => {
   goToChat();
 });
 
-exampleTasks.forEach((task) => {
-  task.addEventListener('click', () => {
-    const m = task.dataset.mode;
-    const text = task.dataset.text;
+exampleChips.forEach((chip) => {
+  chip.addEventListener('click', () => {
+    const m = chip.dataset.mode;
+    const text = chip.dataset.text;
     closeMobileMenu();
     mode = m;
     language = languageSelect.value;
@@ -267,7 +274,6 @@ function resetToWelcome() {
 }
 
 newChatSidebar.addEventListener('click', resetToWelcome);
-newChatHeader.addEventListener('click', resetToWelcome);
 restartEndBtn.addEventListener('click', resetToWelcome);
 
 menuBtn.addEventListener('click', () => {
